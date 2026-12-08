@@ -73,7 +73,7 @@ test('değiştir: son değer, süzgeç, program aynı kalır, devam et', async (
   expect(s.sessions[1].entries[0]).toMatchObject({ exerciseId: 'C04', swappedFrom: 'C01' })
   view.unmount()
   render(<App />)
-  await click(/^Devam et · d+ /)
+  await click(/^Devam et · [0-9]+ /)
   expect(screen.getByRole('heading', { name: 'Machine Chest Press' })).toBeInTheDocument()
 })
 
@@ -122,16 +122,17 @@ test('dışa aktar JSON indirir', async () => {
 })
 
 test('süren antrenman onaysız bitirilmez', async () => {
-  await seed()
+  await seed({ sessions: [{ ...past, entries: [{ exerciseId: 'C01', sets: [{ kg: 60, reps: 10 }] }] }] })
   render(<App />)
   await click('İtiş')
+  await click('Seti kaydet')
   await click('‹ Geri')
   const ask = vi.spyOn(window, 'confirm').mockReturnValue(false)
   await click('İtiş')
   expect(ask).toHaveBeenCalled()
   const s = await loadState()
-  expect(s.sessions).toHaveLength(1)
-  expect(s.sessions[0].finished).toBe(false)
+  expect(s.sessions).toHaveLength(2)
+  expect(s.sessions[1].finished).toBe(false)
   ask.mockRestore()
 })
 
