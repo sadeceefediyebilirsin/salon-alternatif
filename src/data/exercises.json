@@ -1,0 +1,21 @@
+[
+  {"id":"C01","name":"Barbell Bench Press","angle":"flat","kind":"compound","equipment":"barbell + bench","needs":["bench","rack"],"alternatives":["C02","C03","C04"]},
+  {"id":"C02","name":"Dumbbell Bench Press","angle":"flat","kind":"compound","equipment":"dumbbell + bench","needs":["bench"],"alternatives":["C01","C04","C05"]},
+  {"id":"C03","name":"Smith Machine Bench Press","angle":"flat","kind":"compound","equipment":"smith + bench","needs":["bench"],"alternatives":["C01","C02","C04"]},
+  {"id":"C04","name":"Machine Chest Press","angle":"flat","kind":"compound","equipment":"machine","needs":[],"alternatives":["C05","C02","C06"]},
+  {"id":"C05","name":"Cable Chest Press","angle":"flat","kind":"compound","equipment":"cable (+ bench opsiyonel)","needs":["cable"],"alternatives":["C04","C02","C01"]},
+  {"id":"C06","name":"Push-up","angle":"flat","kind":"compound","equipment":"vücut ağırlığı","needs":[],"alternatives":["C04","C02","C05"]},
+  {"id":"C07","name":"Incline Barbell Bench Press","angle":"incline","kind":"compound","equipment":"barbell + incline bench","needs":["bench","rack"],"alternatives":["C08","C09","C10"]},
+  {"id":"C08","name":"Incline Dumbbell Press","angle":"incline","kind":"compound","equipment":"dumbbell + incline bench","needs":["bench"],"alternatives":["C07","C10","C09"]},
+  {"id":"C09","name":"Incline Smith Machine Press","angle":"incline","kind":"compound","equipment":"smith + incline bench","needs":["bench"],"alternatives":["C07","C08","C10"]},
+  {"id":"C10","name":"Incline Machine Press","angle":"incline","kind":"compound","equipment":"machine","needs":[],"alternatives":["C08","C09","C11"]},
+  {"id":"C11","name":"Low-to-High Cable Fly","angle":"incline","kind":"isolation","equipment":"cable","needs":["cable"],"alternatives":["C10","C08","C12"]},
+  {"id":"C12","name":"Feet-Elevated Push-up","angle":"incline","kind":"compound","equipment":"vücut ağırlığı","needs":[],"alternatives":["C08","C10","C11"]},
+  {"id":"C13","name":"Decline Barbell Bench Press","angle":"decline","kind":"compound","equipment":"barbell + decline bench","needs":["bench","rack"],"alternatives":["C14","C15","C16"]},
+  {"id":"C14","name":"Decline Dumbbell Press","angle":"decline","kind":"compound","equipment":"dumbbell + decline bench","needs":["bench"],"alternatives":["C13","C15","C16"]},
+  {"id":"C15","name":"Chest Dip (öne eğilerek)","angle":"decline","kind":"compound","equipment":"dip istasyonu","needs":[],"alternatives":["C14","C13","C16"]},
+  {"id":"C16","name":"High-to-Low Cable Fly","angle":"decline","kind":"isolation","equipment":"cable","needs":["cable"],"alternatives":["C15","C14","C18"]},
+  {"id":"C17","name":"Dumbbell Fly","angle":"flat","kind":"isolation","equipment":"dumbbell + bench","needs":["bench"],"alternatives":["C18","C19","C04"]},
+  {"id":"C18","name":"Cable Crossover (orta)","angle":"flat","kind":"isolation","equipment":"cable","needs":["cable"],"alternatives":["C19","C17","C05"]},
+  {"id":"C19","name":"Pec Deck / Machine Fly","angle":"flat","kind":"isolation","equipment":"machine","needs":[],"alternatives":["C18","C17","C04"]}
+]
