@@ -23,7 +23,9 @@ test('lastSets en yeni setli oturumu verir', () => {
 test('prefill üç dal', () => {
   const past = [session([{ exerciseId: 'C01', sets: [{ kg: 50, reps: 10 }, { kg: 55, reps: 8 }] }])]
   const one = { exerciseId: 'C01', sets: [{ kg: 60, reps: 5 }] }
-  expect(prefill(one, past)).toEqual({ kg: 55, reps: 8 })
+  expect(prefill(one, past)).toEqual({ kg: 60, reps: 5 }) // bugün farklı kaldırıldı
+  expect(prefill({ exerciseId: 'C01', sets: [{ kg: 50, reps: 10 }] }, past)).toEqual({ kg: 55, reps: 8 })
+  expect(prefill({ exerciseId: 'C01', sets: [] }, past)).toEqual({ kg: 50, reps: 10 })
   expect(prefill(one, [])).toEqual({ kg: 60, reps: 5 })
   expect(prefill({ exerciseId: 'C01', sets: [] }, [])).toBeNull()
 })
@@ -38,4 +40,8 @@ test('seti olan giriş kalır, yenisi ardına eklenir', () => {
   const r = swapExercise(withSet, 0, 'C02')
   expect(r.entries.map((e) => e.exerciseId)).toEqual(['C01', 'C02'])
   expect(swapExercise(r, 1, 'C01').entries).toEqual(withSet.entries)
+})
+test('listedeki başka bir önceki girişle birleşmez', () => {
+  const two = session([{ exerciseId: 'C02', sets: [] }, { exerciseId: 'C01', sets: [] }])
+  expect(swapExercise(two, 1, 'C02').entries[1]).toEqual({ exerciseId: 'C02', swappedFrom: 'C01', sets: [] })
 })

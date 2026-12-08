@@ -9,20 +9,32 @@ export function useAppState(): [AppState | null, Update, string | null] {
   const [error, setError] = useState<string | null>(null)
   const current = useRef<AppState | null>(null)
 
-  useEffect(() => {
-    void navigator.storage?.persist?.()
+  const reload = useCallback(() => {
     loadState().then(
       (s) => { current.current = s; setState(s) },
       () => setError('Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.'),
     )
   }, [])
 
+  useEffect(() => {
+    void navigator.storage?.persist?.()
+    reload()
+    // Başka sekmede yapılan değişiklikler geri dönünce alınır.
+    const onVisible = () => { if (document.visibilityState === 'visible') reload() }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [reload])
+
   const update = useCallback<Update>((f) => {
     if (!current.current) return
-    current.current = f(current.current)
+    current.current = { ...f(current.current), rev: (current.current.rev ?? 0) + 1 }
     setState(current.current)
-    saveState(current.current).catch(() => setError('Son değişiklik kaydedilemedi. Verini dışa aktar.'))
-  }, [])
+    saveState(current.current).catch((e: Error) => {
+      if (e.message !== 'stale') return setError('Son değişiklik kaydedilemedi. Verini dışa aktar.')
+      setError('Kayıtlar başka bir pencerede değişmiş. Güncel hali yüklendi, son işlemi tekrarla.')
+      reload()
+    })
+  }, [reload])
 
   return [state, update, error]
 }

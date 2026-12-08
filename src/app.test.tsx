@@ -73,7 +73,7 @@ test('değiştir: son değer, süzgeç, program aynı kalır, devam et', async (
   expect(s.sessions[1].entries[0]).toMatchObject({ exerciseId: 'C04', swappedFrom: 'C01' })
   view.unmount()
   render(<App />)
-  await click('Devam et')
+  await click(/^Devam et · d+ /)
   expect(screen.getByRole('heading', { name: 'Machine Chest Press' })).toBeInTheDocument()
 })
 
@@ -119,4 +119,27 @@ test('dışa aktar JSON indirir', async () => {
   await click('Dışa aktar')
   expect(create).toHaveBeenCalled()
   expect(spy).toHaveBeenCalled()
+})
+
+test('süren antrenman onaysız bitirilmez', async () => {
+  await seed()
+  render(<App />)
+  await click('İtiş')
+  await click('‹ Geri')
+  const ask = vi.spyOn(window, 'confirm').mockReturnValue(false)
+  await click('İtiş')
+  expect(ask).toHaveBeenCalled()
+  const s = await loadState()
+  expect(s.sessions).toHaveLength(1)
+  expect(s.sessions[0].finished).toBe(false)
+  ask.mockRestore()
+})
+
+test('iPhone: dışa aktarım paylaşım menüsünü kullanır', async () => {
+  const share = vi.fn(async () => {})
+  Object.assign(navigator, { share, canShare: () => true })
+  render(<App />)
+  await click('Dışa aktar')
+  expect(share).toHaveBeenCalledWith({ files: [expect.any(File)] })
+  Object.assign(navigator, { share: undefined, canShare: undefined })
 })

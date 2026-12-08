@@ -14,6 +14,8 @@ export type Session = { id: string; startedAt: string; dayName: string; entries:
 export type ProgramDay = { id: string; name: string; exerciseIds: string[] }
 export type AppState = {
   version: 1
+  /** Her değişiklikte artar; eski bir kopyanın yeni kaydı ezmesini önler. */
+  rev?: number
   days: ProgramDay[]
   custom: Exercise[]
   links: Record<string, string[]>

@@ -29,3 +29,8 @@ test('okuma hatası boş duruma dönüşmez', async () => {
   vi.mocked(idb.get).mockRejectedValueOnce(new Error('bozuk'))
   await expect(loadState()).rejects.toThrow('bozuk')
 })
+test('eski kopya yeni kaydı ezemez', async () => {
+  await saveState({ ...state, rev: 2 })
+  await expect(saveState({ ...emptyState(), rev: 2 })).rejects.toThrow('stale')
+  expect((await loadState()).sessions).toHaveLength(1)
+})

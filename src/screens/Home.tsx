@@ -6,6 +6,7 @@ export default function Home({ state, update, go }: Props) {
   const open = state.sessions.findLast((s) => !s.finished)
 
   function start(day?: ProgramDay) {
+    if (open?.entries.some((e) => e.sets.length) && !confirm('Süren antrenman bitirilsin mi?')) return
     const id = newId()
     update((s) => ({
       ...s,
@@ -30,18 +31,26 @@ export default function Home({ state, update, go }: Props) {
   }
 
   function download() {
-    const url = URL.createObjectURL(new Blob([exportJson(state)], { type: 'application/json' }))
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'salon-kayitlari.json'
-    a.click()
-    URL.revokeObjectURL(url)
+    const file = new File([exportJson(state)], 'salon-kayitlari.json', { type: 'application/json' })
+    const link = () => {
+      const url = URL.createObjectURL(file)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = file.name
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(url), 60_000)
+    }
+    // iPhone ana ekran uygulamasında indirme bağlantısı güvenilir değil.
+    if (!navigator.canShare?.({ files: [file] })) return link()
+    navigator.share({ files: [file] }).catch((e: Error) => { if (e.name !== 'AbortError') link() })
   }
 
   return (
     <>
       <h1>Salon</h1>
-      {open && <button className="primary" onClick={() => go({ name: 'workout', sessionId: open.id })}>Devam et</button>}
+      {open && <button className="primary" onClick={() => go({ name: 'workout', sessionId: open.id })}>
+        Devam et · {new Date(open.startedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}
+      </button>}
       <h2>Programım</h2>
       {state.days.map((d) => (
         <div className="row" key={d.id}>
